@@ -1,0 +1,60 @@
+@startuml
+hide footbox
+skinparam style strictuml
+title CU-03: Consultar Donaciones Disponibles (Consulta y Cálculo)
+
+actor "Organización Receptora" as Actor
+participant "org:Organizacion" as Org
+collections "donaciones:Donacion" as ColDonaciones
+participant "d:Donacion" as Donacion
+participant "donante:Donante" as Donante
+collections "productos:Producto" as ColProductos
+participant "p:Producto" as Prod
+
+Actor -> Org : consultarDonacionesDisponibles(radioKm)
+activate Org
+
+loop para cada elemento en donaciones
+    Org -> ColDonaciones : d = obtenerSiguiente()
+    activate ColDonaciones
+    ColDonaciones --> Org : d
+    deactivate ColDonaciones
+
+    Org -> Donacion : estaDisponible()
+    activate Donacion
+    Donacion --> Org : disponible
+    deactivate Donacion
+
+    opt disponible == true
+        Org -> Donacion : getDonante()
+        activate Donacion
+        Donacion --> Org : donante
+        deactivate Donacion
+
+        Org -> Org : distancia = calcularDistancia(donante)
+
+        opt distancia <= radioKm
+            Org -> Donacion : obtenerProductosVigentes()
+            activate Donacion
+
+            loop para cada elemento en productos
+                Donacion -> ColProductos : p = obtenerSiguiente()
+                activate ColProductos
+                ColProductos --> Donacion : p
+                deactivate ColProductos
+
+                Donacion -> Prod : tieneStockYVigente()
+                activate Prod
+                Prod --> Donacion : esValido
+                deactivate Prod
+            end
+
+            Donacion --> Org : listaProductos
+            deactivate Donacion
+        end
+    end
+end
+
+Org --> Actor : donacionesCercanas
+deactivate Org
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+hide footbox
+skinparam style strictuml
+
+actor "Donante" as Donante
+participant "Sistema" as Sistema
+
+Donante -> Sistema : solicitarFormularioPublicacion()
+Sistema --> Donante : mostrarFormulario()
+Donante -> Sistema : ingresarDatosDonacion(alimentos, cantidad, horario, ubicacion)
+Sistema -> Sistema : validarInformacion()
+Sistema -> Sistema : registrarDonacion(estado = "Disponible")
+
+alt CU-05: Notificar Disponibilidad
+    Sistema -> Sistema : leerUbicacionDonante()
+    Sistema -> Sistema : filtrarOrganizacionesCercanas()
+    Sistema -> Sistema : enviarNotificaciones()
+end
+
+Sistema --> Donante : mostrarConfirmacionPublicacion()
+@enduml

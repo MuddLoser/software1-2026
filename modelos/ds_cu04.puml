@@ -1,0 +1,59 @@
+@startuml
+hide footbox
+skinparam style strictuml
+title CU-04: Solicitar Donación (Creación de Objetos)
+
+actor "Organización Receptora" as Actor
+participant "org:Organizacion" as Org
+participant "prod:Producto" as Prod
+participant "donacion:Donacion" as Donacion
+participant "s:Solicitud" as Solicitud
+participant "det:DetalleSolicitud" as Detalle
+participant "comp:Comprobante" as Comp
+
+Actor -> Org : solicitarDonacion(prod, cantidad)
+activate Org
+
+Org -> Prod : verificarDisponibilidad(cantidad)
+activate Prod
+Prod --> Org : disponible
+deactivate Prod
+
+alt disponible == true
+    Org -->> Solicitud ** : crear(org)
+    activate Solicitud
+
+    Solicitud -->> Detalle ** : crear(prod, cantidad)
+    activate Detalle
+
+    Detalle -> Prod : descontarCantidad(cantidad)
+    activate Prod
+
+    opt stockAgotado
+        Prod -> Donacion : actualizarEstado()
+        activate Donacion
+        Donacion --> Prod
+        deactivate Donacion
+    end
+
+    Prod --> Detalle
+    deactivate Prod
+
+    Detalle --> Solicitud
+    deactivate Detalle
+
+    Solicitud -->> Comp ** : crear(fechaActual)
+    activate Comp
+    Comp --> Solicitud
+    deactivate Comp
+
+    Solicitud --> Org : comp
+    deactivate Solicitud
+
+    Org --> Actor : comp
+else disponible == false
+    Org --> Actor : notificarIndisponibilidad()
+end
+
+deactivate Org
+@enduml
