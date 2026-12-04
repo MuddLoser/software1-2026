@@ -1,22 +1,15 @@
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class Comprobante {
-    private String id;
+    private int id;
     private LocalDate fecha;
-    private LocalDateTime fechaEmision;
 
-    public Comprobante(LocalDateTime fechaEmision) {
-        this.fechaEmision = fechaEmision;
-        this.fecha = (fechaEmision != null) ? fechaEmision.toLocalDate() : LocalDate.now();
+    public Comprobante(LocalDate fechaActual) {
+        this.fecha = fechaActual;
     }
 
-    public String getId() {
+    public int getId() {
         return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public LocalDate getFecha() {
@@ -25,13 +18,5 @@ public class Comprobante {
 
     public void setFecha(LocalDate fecha) {
         this.fecha = fecha;
-    }
-
-    public LocalDateTime getFechaEmision() {
-        return fechaEmision;
-    }
-
-    public void setFechaEmision(LocalDateTime fechaEmision) {
-        this.fechaEmision = fechaEmision;
     }
 }
