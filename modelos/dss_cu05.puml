@@ -1,0 +1,11 @@
+@startuml
+hide footbox
+skinparam style strictuml
+title CU-05: Notificar Disponibilidad
+
+participant "Sistema" as Sistema
+
+Sistema -> Sistema : leerUbicacionDonante()
+Sistema -> Sistema : filtrarOrganizacionesCercanas()
+Sistema -> Sistema : enviarNotificaciones()
+@enduml

@@ -1,6 +1,7 @@
 @startuml
 hide footbox
 skinparam style strictuml
+title CU-02: Publicar Donación
 
 actor "Donante" as Donante
 participant "Sistema" as Sistema
@@ -11,11 +12,9 @@ Donante -> Sistema : ingresarDatosDonacion(alimentos, cantidad, horario, ubicaci
 Sistema -> Sistema : validarInformacion()
 Sistema -> Sistema : registrarDonacion(estado = "Disponible")
 
-alt CU-05: Notificar Disponibilidad
-    Sistema -> Sistema : leerUbicacionDonante()
-    Sistema -> Sistema : filtrarOrganizacionesCercanas()
-    Sistema -> Sistema : enviarNotificaciones()
-end
+ref over Sistema
+  CU-05: Notificar Disponibilidad
+end ref
 
 Sistema --> Donante : mostrarConfirmacionPublicacion()
 @enduml
