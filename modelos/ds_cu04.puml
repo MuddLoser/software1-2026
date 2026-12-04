@@ -5,27 +5,36 @@ title CU-04: Solicitar Donación (Creación de Objetos)
 
 actor "Organización Receptora" as Actor
 participant "org:Organizacion" as Org
-participant "prod:Producto" as Prod
-participant "donacion:Donacion" as Donacion
 participant "s:Solicitud" as Solicitud
 participant "det:DetalleSolicitud" as Detalle
+participant "prod:Producto" as Prod
+participant "donacion:Donacion" as Donacion
 participant "comp:Comprobante" as Comp
 
 Actor -> Org : solicitarDonacion(prod, cantidad)
 activate Org
 
-Org -> Prod : verificarDisponibilidad(cantidad)
+' Creador: Organizacion instancia Solicitud (1 a 0..*)
+Org -->> Solicitud ** : Solicitud(org)
+activate Solicitud
+
+Solicitud -> Solicitud : registrarDetalle(prod, cantidad)
+activate Solicitud
+
+' Creador: Solicitud instancia DetalleSolicitud (1 a 1..*)
+Solicitud -->> Detalle ** : DetalleSolicitud(prod, cantidad)
+activate Detalle
+
+' Experto: DetalleSolicitud delega validación y descuento en Producto (0..* a 1)
+Detalle -> Detalle : validarYDescontarStock()
+activate Detalle
+
+Detalle -> Prod : verificarDisponibilidad(cantidad)
 activate Prod
-Prod --> Org : disponible
+Prod --> Detalle : disponible
 deactivate Prod
 
 alt disponible == true
-    Org -->> Solicitud ** : crear(org)
-    activate Solicitud
-
-    Solicitud -->> Detalle ** : crear(prod, cantidad)
-    activate Detalle
-
     Detalle -> Prod : descontarCantidad(cantidad)
     activate Prod
 
@@ -38,20 +47,41 @@ alt disponible == true
 
     Prod --> Detalle
     deactivate Prod
-
-    Detalle --> Solicitud
+    Detalle --> Detalle : true
     deactivate Detalle
 
-    Solicitud -->> Comp ** : crear(fechaActual)
+    Detalle --> Solicitud : true
+    deactivate Detalle
+
+    Solicitud -> Solicitud : agregarDetalle(det)
+
+    ' Creador: Solicitud instancia Comprobante (1 a 0..*)
+    Solicitud -> Solicitud : emitirComprobante(fechaActual)
+    activate Solicitud
+    Solicitud -->> Comp ** : Comprobante(fechaActual)
     activate Comp
     Comp --> Solicitud
     deactivate Comp
+    Solicitud -> Solicitud : agregarComprobante(comp)
+    deactivate Solicitud
 
+    deactivate Solicitud
     Solicitud --> Org : comp
     deactivate Solicitud
 
+    Org -> Org : agregarSolicitud(s)
     Org --> Actor : comp
+
 else disponible == false
+    Detalle --> Detalle : false
+    deactivate Detalle
+    Detalle --> Solicitud : false
+    deactivate Detalle
+    Solicitud -> Solicitud : setEstado("Rechazada")
+    deactivate Solicitud
+    Solicitud --> Org : null
+    deactivate Solicitud
+
     Org --> Actor : notificarIndisponibilidad()
 end
 

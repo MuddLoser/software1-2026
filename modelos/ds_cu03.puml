@@ -1,56 +1,77 @@
 @startuml
 hide footbox
 skinparam style strictuml
-title CU-03: Consultar Donaciones Disponibles (Consulta y Cálculo)
+title CU-03: Consultar Donaciones (Consulta y Cálculo)
 
 actor "Organización Receptora" as Actor
 participant "org:Organizacion" as Org
-collections "donaciones:Donacion" as ColDonaciones
-participant "d:Donacion" as Donacion
+collections "solicitudes:Solicitud" as ColSol
+participant "s:Solicitud" as Solicitud
+collections "detalles:DetalleSolicitud" as ColDet
+participant "det:DetalleSolicitud" as Detalle
+participant "prod:Producto" as Prod
+participant "donacion:Donacion" as Donacion
 participant "donante:Donante" as Donante
-collections "productos:Producto" as ColProductos
-participant "p:Producto" as Prod
 
-Actor -> Org : consultarDonacionesDisponibles(radioKm)
+Actor -> Org : consultarDonaciones(radioKm)
 activate Org
 
-loop para cada elemento en donaciones
-    Org -> ColDonaciones : d = obtenerSiguiente()
-    activate ColDonaciones
-    ColDonaciones --> Org : d
-    deactivate ColDonaciones
+loop para cada elemento en solicitudes
+    Org -> ColSol : s = obtenerSiguiente()
+    activate ColSol
+    ColSol --> Org : s
+    deactivate ColSol
 
-    Org -> Donacion : estaDisponible()
-    activate Donacion
-    Donacion --> Org : disponible
-    deactivate Donacion
+    Org -> Solicitud : obtenerDonacionesDisponibles()
+    activate Solicitud
 
-    opt disponible == true
+    loop para cada elemento en detalles
+        Solicitud -> ColDet : det = obtenerSiguiente()
+        activate ColDet
+        ColDet --> Solicitud : det
+        deactivate ColDet
+
+        Solicitud -> Detalle : obtenerDonacionDisponible()
+        activate Detalle
+
+        Detalle -> Prod : esDeDonacionDisponible()
+        activate Prod
+        Prod -> Donacion : estaDisponible()
+        activate Donacion
+        Donacion --> Prod : disponible
+        deactivate Donacion
+        Prod --> Detalle : disponible
+        deactivate Prod
+
+        opt disponible == true
+            Detalle -> Prod : getDonacion()
+            activate Prod
+            Prod --> Detalle : donacion
+            deactivate Prod
+        end
+
+        Detalle --> Solicitud : donacion
+        deactivate Detalle
+    end
+
+    Solicitud --> Org : donacionesSolicitud
+    deactivate Solicitud
+
+    loop para cada donacion en donacionesSolicitud
         Org -> Donacion : getDonante()
         activate Donacion
         Donacion --> Org : donante
         deactivate Donacion
 
-        Org -> Org : distancia = calcularDistancia(donante)
+        Org -> Donante : getDireccion()
+        activate Donante
+        Donante --> Org : direccionDonante
+        deactivate Donante
+
+        Org -> Org : distancia = calcularDistancia(direccionDonante)
 
         opt distancia <= radioKm
-            Org -> Donacion : obtenerProductosVigentes()
-            activate Donacion
-
-            loop para cada elemento en productos
-                Donacion -> ColProductos : p = obtenerSiguiente()
-                activate ColProductos
-                ColProductos --> Donacion : p
-                deactivate ColProductos
-
-                Donacion -> Prod : tieneStockYVigente()
-                activate Prod
-                Prod --> Donacion : esValido
-                deactivate Prod
-            end
-
-            Donacion --> Org : listaProductos
-            deactivate Donacion
+            Org -> Org : agregarDonacionCercana(donacion)
         end
     end
 end
