@@ -3,7 +3,6 @@ public class Usuario {
     private String correo;
     private String telefono;
     private String direccion;
-    //test
 
     public Usuario(String nombre, String correo, String telefono, String direccion) {
         this.nombre = nombre;
