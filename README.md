@@ -1,4 +1,4 @@
-# SoliDonación – Proyecto Semestral Ingeniería de Software I (503354-1, S2-2026)
+# SoliDonación – Proyecto Semestral Ingeniería de Software 1
 
 Sistema de coordinación para la redistribución de excedentes de alimentos entre donantes, organizaciones receptoras y voluntarios.
 
