@@ -1,11 +1,11 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Página-1" id="9-VLHqyGFy_aoasr0OZY">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="3071" dy="1718" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="a_5tqJhlkh_iw6c5R0Xa-1" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=14;" value="Usuario" vertex="1">
-          <mxGeometry height="146" width="160" x="180" y="-30" as="geometry" />
+          <mxGeometry height="146" width="160" x="220" as="geometry" />
         </mxCell>
         <mxCell id="a_5tqJhlkh_iw6c5R0Xa-2" parent="a_5tqJhlkh_iw6c5R0Xa-1" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" value="- Nombre" vertex="1">
           <mxGeometry height="30" width="160" y="26" as="geometry" />
@@ -129,17 +129,17 @@
             <mxPoint x="641" y="800" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_5tqJhlkh_iw6c5R0Xa-56" edge="1" parent="1" source="a_5tqJhlkh_iw6c5R0Xa-37" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a_5tqJhlkh_iw6c5R0Xa-5" value="">
-          <mxGeometry relative="1" width="160" as="geometry">
+        <mxCell id="a_5tqJhlkh_iw6c5R0Xa-56" edge="1" parent="1" source="a_5tqJhlkh_iw6c5R0Xa-5" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.515;entryY=0.981;entryDx=0;entryDy=0;entryPerimeter=0;" target="a_5tqJhlkh_iw6c5R0Xa-39" value="">
+          <mxGeometry relative="1" width="160" x="-0.0273" as="geometry">
             <Array as="points">
               <mxPoint x="300" y="618" />
             </Array>
             <mxPoint x="320" y="560" as="sourcePoint" />
-            <mxPoint x="480" y="560" as="targetPoint" />
+            <mxPoint x="260" y="550" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="a_5tqJhlkh_iw6c5R0Xa-58" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0...1" vertex="1">
-          <mxGeometry height="30" width="60" x="290" y="480" as="geometry" />
+          <mxGeometry height="30" width="60" x="300" y="480" as="geometry" />
         </mxCell>
         <mxCell id="a_5tqJhlkh_iw6c5R0Xa-59" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
           <mxGeometry height="30" width="60" x="110" y="311" as="geometry" />
@@ -163,7 +163,7 @@
           <mxGeometry height="30" width="60" x="511" y="520" as="geometry" />
         </mxCell>
         <mxCell id="a_5tqJhlkh_iw6c5R0Xa-70" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1...*" vertex="1">
-          <mxGeometry height="30" width="60" x="375" y="600" as="geometry" />
+          <mxGeometry height="30" width="60" x="375" y="575" as="geometry" />
         </mxCell>
         <mxCell id="a_5tqJhlkh_iw6c5R0Xa-71" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
           <mxGeometry height="30" width="60" x="581" y="588" as="geometry" />
