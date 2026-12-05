@@ -136,7 +136,7 @@
         <mxCell id="org-m2" parent="org-box" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;whiteSpace=wrap;html=1;" value="+ Comprobante solicitarDonacion(Producto prod, int cantidad)" vertex="1">
           <mxGeometry height="22" width="640" y="122" as="geometry" />
         </mxCell>
-        <mxCell id="org-m3" parent="org-box" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;whiteSpace=wrap;html=1;" value="+ List&lt;Donacion&gt; consultarDonacionesPorRadio(double radioKm)" vertex="1">
+        <mxCell id="org-m3" parent="org-box" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;whiteSpace=wrap;html=1;" value="+ List&lt;Donacion&gt; consultarDonaciones(double radioKm)" vertex="1">
           <mxGeometry height="22" width="640" y="144" as="geometry" />
         </mxCell>
         <mxCell id="org-m4" parent="org-box" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;whiteSpace=wrap;html=1;" value="+ double calcularDistancia(String direccionDestino)" vertex="1">
