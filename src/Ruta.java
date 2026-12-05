@@ -1,14 +1,31 @@
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class Ruta {
-    private String inicio;
-    private String fin;
+    private LocalTime inicio;
+    private LocalTime fin;
     private List<Solicitud> solicitudes = new ArrayList<>();
 
-    public Ruta(String inicio, String fin) {
+    public Ruta(LocalTime inicio, LocalTime fin) {
         this.inicio = inicio;
+        this.fin = fin;
+    }
+
+    public LocalTime getInicio() {
+        return inicio;
+    }
+
+    public void setInicio(LocalTime inicio) {
+        this.inicio = inicio;
+    }
+
+    public LocalTime getFin() {
+        return fin;
+    }
+
+    public void setFin(LocalTime fin) {
         this.fin = fin;
     }
 
@@ -20,21 +37,5 @@ public class Ruta {
 
     public List<Solicitud> getSolicitudes() {
         return Collections.unmodifiableList(solicitudes);
-    }
-
-    public String getInicio() {
-        return inicio;
-    }
-
-    public void setInicio(String inicio) {
-        this.inicio = inicio;
-    }
-
-    public String getFin() {
-        return fin;
-    }
-
-    public void setFin(String fin) {
-        this.fin = fin;
     }
 }

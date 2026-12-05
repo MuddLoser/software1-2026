@@ -1,31 +1,52 @@
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List; 
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 public class Donacion {
     private LocalDate fechaPublicacion;
-    private LocalDateTime inicioVentanaRetiro;
-    private LocalDateTime finVentanaRetiro;
+    private LocalTime inicioVentanaRetiro;
+    private LocalTime finVentanaRetiro;
     private String estado;
     private Donante donante;
     private List<Producto> productos = new ArrayList<>();
 
-
-    public Donacion(LocalDate fechaPublicacion, LocalDateTime inicioVentanaRetiro,
-                    LocalDateTime finVentanaRetiro, String estado, Donante donante) {
+    public Donacion(LocalDate fechaPublicacion, LocalTime inicioVentanaRetiro,
+                    LocalTime finVentanaRetiro, Donante donante) {
         this.fechaPublicacion = fechaPublicacion;
         this.inicioVentanaRetiro = inicioVentanaRetiro;
         this.finVentanaRetiro = finVentanaRetiro;
-        this.estado = estado;
-        setDonante(donante);
-    }
-
-    public void setDonante(Donante donante) {
+        this.estado = "Disponible";
         this.donante = donante;
         if (donante != null) {
             donante.agregarDonacion(this);
+        }
+    }
+
+    public boolean estaDisponible() {
+        return "Disponible".equalsIgnoreCase(estado);
+    }
+
+    public void actualizarEstado() {
+        if (productos.isEmpty()) {
+            return;
+        }
+        boolean sinStock = true;
+        for (Producto p : productos) {
+            if (p.getCantidad() > 0) {
+                sinStock = false;
+                break;
+            }
+        }
+        if (sinStock) {
+            this.estado = "Agotada";
+        }
+    }
+
+    public void agregarProducto(Producto producto) {
+        if (producto != null && !productos.contains(producto)) {
+            productos.add(producto);
         }
     }
 
@@ -33,43 +54,16 @@ public class Donacion {
         return donante;
     }
 
-    public void agregarProducto(Producto producto) {
-        if (producto != null && !productos.contains(producto)) {
-            productos.add(producto);
-            producto.setDonacion(this);
-        }
-    }
-
-    public List<Producto> getProductos() {
-        return Collections.unmodifiableList(productos);
-    }
-
-    public boolean estaDisponible() {
-        return "Disponible".equalsIgnoreCase(estado);
-    }
-
     public LocalDate getFechaPublicacion() {
         return fechaPublicacion;
     }
 
-    public void setFechaPublicacion(LocalDate fechaPublicacion) {
-        this.fechaPublicacion = fechaPublicacion;
-    }
-
-    public LocalDateTime getInicioVentanaRetiro() {
+    public LocalTime getInicioVentanaRetiro() {
         return inicioVentanaRetiro;
     }
 
-    public void setInicioVentanaRetiro(LocalDateTime inicioVentanaRetiro) {
-        this.inicioVentanaRetiro = inicioVentanaRetiro;
-    }
-
-    public LocalDateTime getFinVentanaRetiro() {
+    public LocalTime getFinVentanaRetiro() {
         return finVentanaRetiro;
-    }
-
-    public void setFinVentanaRetiro(LocalDateTime finVentanaRetiro) {
-        this.finVentanaRetiro = finVentanaRetiro;
     }
 
     public String getEstado() {
@@ -78,5 +72,9 @@ public class Donacion {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public List<Producto> getProductos() {
+        return Collections.unmodifiableList(productos);
     }
 }

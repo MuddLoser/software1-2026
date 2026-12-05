@@ -4,53 +4,42 @@ public class Producto {
     private String tipo;
     private LocalDate vencimiento;
     private int cantidad;
-    private boolean disponible;
     private Donacion donacion;
 
-    public Producto(String tipo, LocalDate vencimiento, int cantidad) {
+    public Producto(String tipo, LocalDate vencimiento, int cantidad, Donacion donacion) {
         this.tipo = tipo;
         this.vencimiento = vencimiento;
         this.cantidad = cantidad;
-        this.disponible = cantidad > 0;
+        this.donacion = donacion;
+        if (donacion != null) {
+            donacion.agregarProducto(this);
+        }
     }
 
-    public Producto(String tipo, LocalDate vencimiento, int cantidad, Donacion donacion) {
-        this(tipo, vencimiento, cantidad);
-        setDonacion(donacion);
+    public boolean tieneStockYVigente() {
+        return this.cantidad > 0 && this.vencimiento != null && !this.vencimiento.isBefore(LocalDate.now());
     }
 
-    public boolean verificarDisponibilidad(int cantidadRequerida) {
-        return estaDisponible() && cantidadRequerida > 0 && this.cantidad >= cantidadRequerida;
+    public boolean verificarDisponibilidad(int cantidad) {
+        return cantidad > 0 && this.cantidad >= cantidad && tieneStockYVigente();
     }
 
-    public void descontarCantidad(int cantidadRequerida) {
-        if (!verificarDisponibilidad(cantidadRequerida)) {
+    public void descontarCantidad(int cantidad) {
+        if (!verificarDisponibilidad(cantidad)) {
             throw new IllegalArgumentException("Cantidad no disponible para el producto: " + tipo);
         }
-        this.cantidad -= cantidadRequerida;
-        actualizarEstado();
+        this.cantidad -= cantidad;
+        if (this.cantidad == 0 && this.donacion != null) {
+            this.donacion.actualizarEstado();
+        }
     }
 
-    public void actualizarEstado() {
-        boolean donacionActiva = (donacion == null) || donacion.estaDisponible();
-        this.disponible = this.cantidad > 0 && donacionActiva;
-    }
-
-    public boolean estaDisponible() {
-        boolean donacionActiva = (donacion == null) || donacion.estaDisponible();
-        return this.disponible && this.cantidad > 0 && donacionActiva;
+    public boolean esDeDonacionDisponible() {
+        return this.donacion != null && this.donacion.estaDisponible();
     }
 
     public Donacion getDonacion() {
         return donacion;
-    }
-
-    public void setDonacion(Donacion donacion) {
-        this.donacion = donacion;
-        actualizarEstado();
-        if (donacion != null && !donacion.getProductos().contains(this)) {
-            donacion.agregarProducto(this);
-        }
     }
 
     public String getTipo() {
@@ -75,6 +64,8 @@ public class Producto {
 
     public void setCantidad(int cantidad) {
         this.cantidad = cantidad;
-        actualizarEstado();
+        if (this.cantidad == 0 && this.donacion != null) {
+            this.donacion.actualizarEstado();
+        }
     }
 }

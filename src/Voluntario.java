@@ -4,24 +4,14 @@ import java.util.List;
 
 public class Voluntario extends Usuario {
     private String vehiculo;
-    private String disponibilidad;
+    private boolean disponibilidad;
     private List<Ruta> rutas = new ArrayList<>();
 
     public Voluntario(String nombre, String correo, String telefono, String direccion,
-                      String vehiculo, String disponibilidad) {
+                      String vehiculo, boolean disponibilidad) {
         super(nombre, correo, telefono, direccion);
         this.vehiculo = vehiculo;
         this.disponibilidad = disponibilidad;
-    }
-
-    public void agregarRuta(Ruta ruta) {
-        if (ruta != null && !rutas.contains(ruta)) {
-            rutas.add(ruta);
-        }
-    }
-
-    public List<Ruta> getRutas() {
-        return Collections.unmodifiableList(rutas);
     }
 
     public String getVehiculo() {
@@ -32,11 +22,21 @@ public class Voluntario extends Usuario {
         this.vehiculo = vehiculo;
     }
 
-    public String getDisponibilidad() {
+    public boolean isDisponibilidad() {
         return disponibilidad;
     }
 
-    public void setDisponibilidad(String disponibilidad) {
+    public void setDisponibilidad(boolean disponibilidad) {
         this.disponibilidad = disponibilidad;
+    }
+
+    public void asignarRuta(Ruta ruta) {
+        if (ruta != null && !rutas.contains(ruta)) {
+            rutas.add(ruta);
+        }
+    }
+
+    public List<Ruta> getRutas() {
+        return Collections.unmodifiableList(rutas);
     }
 }

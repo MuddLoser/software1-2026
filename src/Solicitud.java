@@ -1,78 +1,65 @@
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class Solicitud {
-    private String id;
+    private int id;
     private LocalDate fecha;
     private String estado;
-    private Organizacion organizacion;
     private List<DetalleSolicitud> detalles = new ArrayList<>();
     private List<Comprobante> comprobantes = new ArrayList<>();
 
-    public Solicitud(Organizacion organizacion) {
-        this.organizacion = organizacion;
+    public Solicitud(Organizacion org) {
         this.fecha = LocalDate.now();
         this.estado = "Pendiente";
     }
 
-    public Comprobante registrarDetalle(Producto prod, int cantidad) {
+    public boolean registrarDetalle(Producto prod, int cantidad) {
         DetalleSolicitud det = new DetalleSolicitud(prod, cantidad);
-        boolean ok = det.validarYDescontarStock();
-        if (!ok) {
-            setEstado("Rechazada");
-            return null;
+        if (det.validarYDescontarStock()) {
+            agregarDetalle(det);
+            return true;
         }
-        agregarDetalle(det);
-        Comprobante comp = emitirComprobante(LocalDateTime.now());
+        setEstado("Rechazada");
+        return false;
+    }
+
+    public Comprobante emitirComprobante(LocalDate fechaActual) {
+        Comprobante comp = new Comprobante(fechaActual);
         agregarComprobante(comp);
-        setEstado("Confirmada");
         return comp;
     }
 
-    public void agregarDetalle(DetalleSolicitud det) {
-        if (det != null && !detalles.contains(det)) {
-            detalles.add(det);
-        }
-    }
-
-    public Comprobante emitirComprobante(LocalDateTime fechaActual) {
-        return new Comprobante(fechaActual);
-    }
-
-    public void agregarComprobante(Comprobante comp) {
-        if (comp != null && !comprobantes.contains(comp)) {
-            comprobantes.add(comp);
-        }
-    }
-
     public List<Donacion> obtenerDonacionesDisponibles() {
-        List<Donacion> resultado = new ArrayList<>();
+        List<Donacion> donacionesSolicitud = new ArrayList<>();
         for (DetalleSolicitud det : detalles) {
             Donacion donacion = det.obtenerDonacionDisponible();
-            if (donacion != null && !resultado.contains(donacion)) {
-                resultado.add(donacion);
+            if (donacion != null && !donacionesSolicitud.contains(donacion)) {
+                donacionesSolicitud.add(donacion);
             }
         }
-        return resultado;
+        return donacionesSolicitud;
     }
 
-    public String getId() {
+    public void agregarDetalle(DetalleSolicitud detalle) {
+        if (detalle != null && !detalles.contains(detalle)) {
+            detalles.add(detalle);
+        }
+    }
+
+    public void agregarComprobante(Comprobante comprobante) {
+        if (comprobante != null && !comprobantes.contains(comprobante)) {
+            comprobantes.add(comprobante);
+        }
+    }
+
+    public int getId() {
         return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
     }
 
     public LocalDate getFecha() {
         return fecha;
-    }
-
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
     }
 
     public String getEstado() {
@@ -81,14 +68,6 @@ public class Solicitud {
 
     public void setEstado(String estado) {
         this.estado = estado;
-    }
-
-    public Organizacion getOrganizacion() {
-        return organizacion;
-    }
-
-    public void setOrganizacion(Organizacion organizacion) {
-        this.organizacion = organizacion;
     }
 
     public List<DetalleSolicitud> getDetalles() {

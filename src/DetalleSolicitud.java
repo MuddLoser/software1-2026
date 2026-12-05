@@ -2,25 +2,21 @@ public class DetalleSolicitud {
     private int cantidadSolicitada;
     private Producto producto;
 
-    public DetalleSolicitud(Producto producto, int cantidadSolicitada) {
-        this.producto = producto;
-        this.cantidadSolicitada = cantidadSolicitada;
+    public DetalleSolicitud(Producto prod, int cantidad) {
+        this.producto = prod;
+        this.cantidadSolicitada = cantidad;
     }
 
     public boolean validarYDescontarStock() {
-        if (producto == null || !producto.verificarDisponibilidad(cantidadSolicitada)) {
-            return false;
+        if (producto != null && producto.verificarDisponibilidad(cantidadSolicitada)) {
+            producto.descontarCantidad(cantidadSolicitada);
+            return true;
         }
-        producto.descontarCantidad(cantidadSolicitada);
-        return true;
-    }
-
-    public boolean esDeDonacionDisponible() {
-        return producto != null && producto.estaDisponible();
+        return false;
     }
 
     public Donacion obtenerDonacionDisponible() {
-        if (esDeDonacionDisponible()) {
+        if (producto != null && producto.esDeDonacionDisponible()) {
             return producto.getDonacion();
         }
         return null;
@@ -36,9 +32,5 @@ public class DetalleSolicitud {
 
     public Producto getProducto() {
         return producto;
-    }
-
-    public void setProducto(Producto producto) {
-        this.producto = producto;
     }
 }
